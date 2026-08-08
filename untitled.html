@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Ananya 💌</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff6f91, #ff8fab, #c77dff);
+    font-family: Arial, sans-serif;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Floating hearts */
+
+.floating-heart {
+    position: fixed;
+    bottom: -40px;
+    font-size: 25px;
+    animation: float 8s linear infinite;
+    opacity: 0.8;
+    z-index: 0;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Main container */
+
+.page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 25px 15px 40px;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* Card */
+
+.card {
+    width: 100%;
+    max-width: 430px;
+    height: 82vh;
+    min-height: 500px;
+
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 30px;
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,0.25);
+
+    overflow: hidden;
+}
+
+/* Screens */
+
+.screen {
+    display: none;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    animation: appear 0.6s ease;
+}
+
+.screen.active {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Opening screens */
+
+.center-screen {
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.emoji {
+    font-size: 85px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+button {
+    border: none;
+    border-radius: 50px;
+    padding: 14px 28px;
+    margin-top: 25px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.open-btn,
+.yes-btn {
+    background: white;
+    color: #ff4f81;
+}
+
+.open-btn:hover,
+.yes-btn:hover {
+    transform: scale(1.05);
+}
+
+/* LETTER */
+
+.letter-screen {
+    padding: 25px 20px;
+}
+
+/* Scrollable letter */
+
+.letter {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 10px 12px 30px;
+
+    text-align: center;
+
+    scrollbar-width: thin;
+}
+
+/* Heart */
+
+.main-heart {
+    font-size: 90px;
+    margin: 10px 0 15px;
+
+    animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+    0%,100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+/* Name */
+
+.name {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+/* Letter text */
+
+.letter-text {
+    font-size: 18px;
+    line-height: 1.9;
+    text-align: left;
+}
+
+.letter-text p {
+    margin-bottom: 20px;
+}
+
+/* Question */
+
+.question {
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 25px;
+}
+
+/* Buttons area */
+
+.buttons {
+    flex-shrink: 0;
+    padding: 15px 0 5px;
+}
+
+.no-btn {
+    background: rgba(255,255,255,0.25);
+    color: white;
+}
+
+/* YES screen */
+
+.yes-screen {
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.big-heart {
+    font-size: 110px;
+    animation: heartbeat 0.8s infinite;
+}
+
+.signature {
+    margin-top: 20px;
+    font-style: italic;
+    opacity: 0.9;
+}
+
+/* Animation */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Mobile */
+
+@media(max-width: 400px) {
+
+    .card {
+        height: 84vh;
+    }
+
+    .name {
+        font-size: 31px;
+    }
+
+    .letter-text {
+        font-size: 17px;
+    }
+
+    .main-heart {
+        font-size: 75px;
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+<!-- Floating hearts -->
+
+<div class="floating-heart" style="left:5%; animation-delay:0s;">💗</div>
+<div class="floating-heart" style="left:20%; animation-delay:2s;">💕</div>
+<div class="floating-heart" style="left:40%; animation-delay:4s;">💖</div>
+<div class="floating-heart" style="left:60%; animation-delay:1s;">💞</div>
+<div class="floating-heart" style="left:80%; animation-delay:3s;">❤️</div>
+
+
+<div class="page">
+
+<div class="card">
+
+
+<!-- SCREEN 1 -->
+
+<div class="screen active center-screen" id="screen1">
+
+    <div class="emoji">💌</div>
+
+    <h1>Hey Ananya...</h1>
+
+    <p>
+        I made something for you.<br>
+        Please take a moment to read it. ❤️
+    </p>
+
+    <button class="open-btn" onclick="nextScreen('screen1','screen2')">
+        Open it 💗
+    </button>
+
+</div>
+
+
+<!-- SCREEN 2 -->
+
+<div class="screen center-screen" id="screen2">
+
+    <div class="emoji">🥹</div>
+
+    <h1>One little thing...</h1>
+
+    <p>
+        I don't know the perfect way to say this,
+        so I decided to write it instead.
+        <br><br>
+        Just read it till the end. 💌
+    </p>
+
+    <button class="open-btn" onclick="nextScreen('screen2','screen3')">
+        Read my letter 💗
+    </button>
+
+</div>
+
+
+<!-- LETTER SCREEN -->
+
+<div class="screen letter-screen" id="screen3">
+
+    <div class="letter">
+
+        <div class="main-heart">❤️</div>
+
+        <div class="name">
+            ANANYA...
+        </div>
+
+
+        <div class="letter-text">
+
+            <p>
+                Hey Ananya,
+            </p>
+
+            <p>
+                I honestly don't know the perfect way to say this,
+                so I'll just say it from my heart.
+            </p>
+
+            <p>
+                Ever since I started talking to you,
+                you've become someone I genuinely look forward
+                to hearing from.
+            </p>
+
+            <p>
+                Somehow, even the smallest conversations with you
+                can make an ordinary day feel a little better.
+            </p>
+
+            <p>
+                I don't want to make this complicated,
+                and I don't want you to feel pressured.
+                I just wanted to be honest about how I feel.
+            </p>
+
+            <p>
+                I like you—not just because of how you look,
+                but because of the person you are,
+                your personality, and the way you make
+                conversations feel special.
+            </p>
+
+            <p>
+                mo timi sanga jati khep nai vanum na ki boldina vanera tara mon kaila maan dhaina mo timi mathi gum josto chu j sukai vayo vanea pani na chodnea.....
+                  mo timi lai kati maya garchu vanera timi lai k tha 
+            </p>
+
+            <p>
+                So after thinking about it for a while,
+                I finally decided to ask you... i don't have that much courage to say in front so i made this....
+            </p>
+
+            <p class="question">
+                Would you give me a chance? ❤️
+            </p>
+
+            <p>
+                Whatever your answer is,
+                I'll respect it.
+                I just wanted you to know how I feel.
+            </p>
+
+            <p>
+                And honestly...
+                I'm glad I finally said it. 💌
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Buttons remain at bottom -->
+
+    <div class="buttons">
+
+        <button class="yes-btn" onclick="sayYes()">
+            YES 💗
+        </button>
+
+        <button class="no-btn" id="noButton" onclick="noClicked()">
+            No 😭
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- YES SCREEN -->
+
+<div class="screen yes-screen" id="screen4">
+
+    <div class="big-heart">
+        💖
+    </div>
+
+    <h1>
+        You said YES! 🥹
+    </h1>
+
+    <p>
+        You just made this little website
+        worth making. ❤️
+        <br><br>
+        Thank you for giving me a chance.
+    </p>
+
+    <div class="signature">
+        — From someone who genuinely likes you 💌
+    </div>
+
+</div>
+
+
+</div>
+</div>
+
+
+<script>
+
+/* Change screen */
+
+function nextScreen(current, next) {
+
+    document.getElementById(current).classList.remove("active");
+
+    setTimeout(function() {
+
+        document.getElementById(next).classList.add("active");
+
+    }, 150);
+}
+
+
+/* YES */
+
+function sayYes() {
+
+    nextScreen("screen3", "screen4");
+
+    createCelebration();
+
+}
+
+
+/* NO */
+
+let noClicks = 0;
+
+function noClicked() {
+
+    const button = document.getElementById("noButton");
+
+    const messages = [
+        "Are you sure? 🥺",
+        "Really? 😭",
+        "Think again 💗",
+        "Pleaseee 🥹",
+        "One more chance? ❤️",
+        "Don't do this 😭"
+    ];
+
+    noClicks++;
+
+    button.innerText =
+        messages[Math.min(noClicks - 1, messages.length - 1)];
+
+    if (noClicks >= 3) {
+
+        const x = Math.random() * 120 - 60;
+        const y = Math.random() * 80 - 40;
+
+        button.style.transform =
+            `translate(${x}px, ${y}px)`;
+    }
+}
+
+
+/* Celebration */
+
+function createCelebration() {
+
+    for(let i = 0; i < 35; i++) {
+
+        const heart = document.createElement("div");
+
+        heart.innerHTML =
+            ["❤️","💗","💖","💕","💘"][Math.floor(Math.random()*5)];
+
+        heart.style.position = "fixed";
+        heart.style.left = Math.random() * 100 + "%";
+        heart.style.bottom = "-30px";
+        heart.style.fontSize =
+            (20 + Math.random() * 25) + "px";
+
+        heart.style.zIndex = "100";
+
+        heart.style.animation =
+            `float ${3 + Math.random()*3}s linear forwards`;
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 7000);
+    }
+}
+
+</script>
+
+</body>
+</html>
